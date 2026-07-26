@@ -1,0 +1,65 @@
+name: NativeWebLabs
+
+options:
+  bundleIdPrefix: dev.liyongning.nativeweb
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    CURRENT_PROJECT_VERSION: 1
+    MARKETING_VERSION: 1.0
+    GENERATE_INFOPLIST_FILE: YES
+
+targets:
+  JavaScriptBridge:
+    type: application
+    platform: iOS
+    sources:
+      - JavaScriptBridge
+    dependencies:
+      - sdk: JavaScriptCore.framework
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.liyongning.nativeweb.javascriptbridge
+
+  NativeAndWeb:
+    type: application
+    platform: iOS
+    sources:
+      - NativeAndWeb
+    dependencies:
+      - sdk: WebKit.framework
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.liyongning.nativeweb.nativeandweb
+
+  SwiftUILayout:
+    type: application
+    platform: iOS
+    sources:
+      - SwiftUILayout
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.liyongning.nativeweb.swiftuilayout
+
+  RenderingDiagnostics:
+    type: application
+    platform: iOS
+    sources:
+      - RenderingDiagnostics
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.liyongning.nativeweb.renderingdiagnostics
+
+  ServerDrivenUI:
+    type: application
+    platform: iOS
+    sources:
+      - ServerDrivenUI
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.liyongning.nativeweb.serverdrivenui
+
