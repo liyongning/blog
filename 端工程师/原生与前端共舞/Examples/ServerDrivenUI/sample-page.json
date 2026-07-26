@@ -1,0 +1,33 @@
+{
+  "protocolVersion": 1,
+  "minimumAppVersion": 1,
+  "root": {
+    "type": "stack",
+    "axis": "vertical",
+    "spacing": 16,
+    "children": [
+      {
+        "type": "text",
+        "value": "原生与前端共舞",
+        "style": "headline"
+      },
+      {
+        "type": "image",
+        "assetName": "course-cover"
+      },
+      {
+        "type": "text",
+        "value": "服务端只描述页面；客户端决定有哪些组件、动作和资源可以使用。",
+        "style": "body"
+      },
+      {
+        "type": "button",
+        "title": "查看课程详情",
+        "action": {
+          "type": "openRoute",
+          "value": "course/detail"
+        }
+      }
+    ]
+  }
+}
