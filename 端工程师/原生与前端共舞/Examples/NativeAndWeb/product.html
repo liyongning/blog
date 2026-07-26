@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Native and Web</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+
+      body {
+        margin: 0;
+        padding: 16px;
+        background: Canvas;
+        color: CanvasText;
+      }
+
+      #products {
+        display: grid;
+        gap: 12px;
+      }
+
+      article {
+        padding: 14px;
+        border: 1px solid color-mix(in srgb, CanvasText 16%, transparent);
+        border-radius: 12px;
+      }
+
+      h2 {
+        margin: 0 0 8px;
+        font-size: 17px;
+      }
+
+      p {
+        margin: 0;
+        opacity: 0.7;
+      }
+    </style>
+  </head>
+  <body>
+    <main id="products" aria-live="polite"></main>
+    <script>
+      const formatter = new Intl.NumberFormat("zh-CN", {
+        style: "currency",
+        currency: "CNY"
+      })
+
+      window.renderProducts = products => {
+        const container = document.querySelector("#products")
+        container.replaceChildren(
+          ...products.map(product => {
+            const article = document.createElement("article")
+            const title = document.createElement("h2")
+            const price = document.createElement("p")
+
+            title.textContent = product.name
+            price.textContent = formatter.format(product.priceInCents / 100)
+            article.append(title, price)
+            return article
+          })
+        )
+        return products.length
+      }
+    </script>
+  </body>
+</html>
