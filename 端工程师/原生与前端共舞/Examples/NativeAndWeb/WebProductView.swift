@@ -70,17 +70,20 @@ struct WebProductView: UIViewRepresentable {
                 ]
             }
 
-            webView.callAsyncJavaScript(
-                "window.renderProducts(products)",
-                arguments: ["products": payload],
-                in: nil,
-                contentWorld: .page
-            ) { result in
-                if case let .failure(error) = result {
+            Task { @MainActor [weak self, weak webView] in
+                guard let self, let webView else { return }
+
+                do {
+                    _ = try await webView.callAsyncJavaScript(
+                        "window.renderProducts(products)",
+                        arguments: ["products": payload],
+                        in: nil,
+                        contentWorld: .page
+                    )
+                } catch {
                     self.errorMessage = error.localizedDescription
                 }
             }
         }
     }
 }
-
