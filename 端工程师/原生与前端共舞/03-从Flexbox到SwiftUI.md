@@ -7,7 +7,7 @@
 
 ## 本讲要解决的问题
 
-前端工程师第一次看到 SwiftUI，通常会觉得非常熟悉：
+前端工程师第一次看到 SwiftUI，多半会觉得眼熟：
 
 ```swift
 struct ProfileView: View {
@@ -29,7 +29,7 @@ struct ProfileView: View {
 - 组件可以组合；
 - Modifier 看起来像链式 CSS。
 
-这种熟悉感非常有用，也很容易制造错误类比：
+熟悉感能帮你迅速上手，也会悄悄挖坑：
 
 - SwiftUI View 是不是虚拟 DOM 节点？
 - `body` 重新执行是不是重建全部真实视图？
@@ -37,7 +37,7 @@ struct ProfileView: View {
 - `VStack` 是不是 `flex-direction: column`？
 - Preview 是不是 Flutter/前端意义上的 Hot Reload？
 
-本讲从布局演进开始，建立 SwiftUI 的三个核心模型：**值描述、身份与寿命、布局协商**。
+这讲从布局说起，重点看三件事：View 这种值到底描述了什么，Identity 为什么会影响状态寿命，以及父子 View 怎样协商尺寸。
 
 ## 一、从命令式布局到约束系统
 
@@ -49,9 +49,7 @@ struct ProfileView: View {
 titleLabel.frame = CGRect(x: 16, y: 24, width: 200, height: 32)
 ```
 
-它与绝对定位相似：父级或控制器直接告诉子视图最终坐标和尺寸。
-
-优点是简单、可预测；问题是所有环境变化都需要重新计算：
+这有点像绝对定位：父级或控制器直接给出子视图的坐标和尺寸。写起来简单，结果也好预测。环境一变，重新计算的活就全落在业务代码上：
 
 - 屏幕尺寸；
 - 横竖屏；
@@ -73,7 +71,7 @@ NSLayoutConstraint.activate([
 ])
 ```
 
-系统求解一组等式和不等式，得到满足约束的几何结果。它解决的是**关系表达和环境适配**。
+系统求解这些等式和不等式，再得出几何结果。我们写的是视图之间的关系，屏幕和内容变化由求解器处理。
 
 可以类比 CSS Constraint：
 
@@ -161,8 +159,7 @@ func content(for state: LoadState) -> some View {
 }
 ```
 
-框架负责把上一次描述过渡到这一次描述。  
-这就是前端和现代端 UI 最重要的共同语言：
+框架拿到新描述后，计算怎样从上一个状态过渡过来。前端和现代端 UI 都在使用这个模型：
 
 ```text
 UI = f(state)
@@ -179,11 +176,11 @@ UI = f(state)
 - 生成绘制或平台视图变更；
 - 合并动画 Transaction。
 
-声明式 API 消除了手写变更步骤，却没有消除更新工作。写出高性能 SwiftUI 仍需要理解 Identity、依赖范围和布局成本。
+声明式 API 省掉了手写变更步骤，更新工作本身还在。Identity 不稳定、依赖读得太宽、布局反复测量，照样会让页面变慢。
 
 ## 三、Result Builder：为什么 Swift 能写出 UI DSL
 
-早期资料会把 SwiftUI 使用的语言特性称作 Function Builder。它后来正式成为 Swift 的 **Result Builder**。
+早期资料把这项语言特性称为 Function Builder，后来正式定名为 Result Builder。
 
 一个 Result Builder 会把闭包里的多条表达式转换成编译器调用：
 
@@ -214,9 +211,7 @@ VStack(
 - SwiftUI 组件组合会产生具体的泛型类型；
 - `some View` 隐藏复杂返回类型，但编译器仍进行静态检查。
 
-Result Builder 不负责布局，也不负责状态更新。它解决的是：
-
-> 怎样把一段嵌套声明编译成结构化值。
+Result Builder 不负责布局和状态更新。它只负责把这段嵌套声明编译成结构化值，后面的工作交给 SwiftUI。
 
 参考：[Write a DSL in Swift using result builders](https://developer.apple.com/videos/play/wwdc2021/10253/)
 
@@ -240,7 +235,7 @@ struct CounterView: View {
 
 当依赖变化时，框架可以重新创建 `CounterView` 值并访问 `body`。这个值不是长期驻留的屏幕对象。
 
-Apple 对 SwiftUI 的解释包含三个关键词：
+Apple 用三个词解释这套模型：
 
 - Identity；
 - Lifetime；
@@ -265,7 +260,7 @@ View Value 可以短暂创建和销毁；框架根据 Identity 判断多次计�
 - Web 最终更新 DOM；SwiftUI 最终接入 UIKit/AppKit/Core Animation 等平台机制；
 - SwiftUI 的类型身份和结构身份参与更深。
 
-所以可以说“它们共享声明式 UI 的某些思想”，不能说“SwiftUI 就是 Apple 版虚拟 DOM”。
+把 SwiftUI 和虚拟 DOM 放在一起类比没有问题，前提是到这里就停。再往下讨论类型、宿主和布局时，两套实现已经走上不同的路。
 
 ## 五、Identity 决定状态寿命
 
@@ -325,9 +320,7 @@ ForEach(Array(tasks.enumerated()), id: \.offset) { _, task in
 
 删除第一项后，后面所有元素都占用了前一个位置身份。如果 Row 内有 `@State`、焦点、动画或异步任务，这些状态可能跟着位置走到错误数据上。
 
-前端对应问题就是使用数组 index 作为 React `key`。两者内部实现不同，但稳定标识的工程原则一致：
-
-> Key/Identity 必须描述业务实体，而不是当前排列位置。
+这和 React 列表使用数组 index 作为 `key` 的问题很像。内部机制不同，规矩却一样：Key/Identity 要对应业务实体，不能只表示它眼下排在第几个。
 
 ### 3. 不要在 getter 中生成 UUID
 
@@ -386,7 +379,7 @@ SwiftUI 观察 `body` 实际读取的属性。只读取 `name` 的 View 不需�
 
 ### 3. 缩小依赖就是缩小更新面
 
-不要让根 View 读取一个巨大 Store 的全部属性，再把值逐层散发。拆分模型和 View，使每个 View 只读取真正需要的数据。
+别让根 View 一口气读取大 Store 的全部属性，再把值逐层往下传。把模型和 View 拆小，每个 View 只读自己用到的字段。
 
 这和前端状态管理的 Selector 原则相同：订阅越粗，更新范围越难控制。
 
@@ -434,7 +427,7 @@ struct FlowLayout: Layout {
 }
 ```
 
-注意传进来的是 `LayoutSubview` Proxy 集合，不是让你直接修改子 View。  
+传进来的是一组 `LayoutSubview` Proxy，不是可直接修改的子 View。
 参考：[Apple Layout Protocol](https://developer.apple.com/documentation/swiftui/layout)
 
 ### 3. 与 Flexbox 的相似和差异
@@ -453,7 +446,7 @@ struct FlowLayout: Layout {
 - Modifier 的顺序会构建不同包装层；
 - SwiftUI 没有把 CSS 层叠、继承和布局上下文一起搬过来。
 
-`VStack` 可以帮助理解纵向排列，但它不是 `display: flex; flex-direction: column` 的语法糖。
+可以借 `VStack` 理解纵向排列，但别把它翻译成 `display: flex; flex-direction: column`。这种翻译一遇到 Proposal、Priority 或 Modifier 就会失灵。
 
 ## 八、Modifier 的顺序为什么重要
 
@@ -498,11 +491,11 @@ Background(
 | 最终宿主 | DOM/Native Renderer | DOM/Custom Renderer | Apple 平台 UI/渲染体系 |
 | 布局 | CSS | CSS | SwiftUI Layout |
 
-对照的用途是快速找到问题类别，而不是推测内部 API 一一对应。
+这张表只用来快速找到问题属于哪一类，不表示各列 API 可以逐个翻译。
 
 ## 十、SwiftUI 与 UIKit 怎样共存
 
-现代 App 很少需要一次性重写。
+实际项目很少有机会把 UIKit 一次性重写掉，混用才是常态。
 
 ### 1. SwiftUI 中嵌 UIKit
 
@@ -548,7 +541,7 @@ let controller = UIHostingController(
 
 ## 十一、Preview 不是通用 Hot Reload 承诺
 
-SwiftUI Preview 能提供快速预览、交互和调试体验，底层会利用增量构建、动态替换或重启预览等机制。它与 Flutter Stateful Hot Reload、前端 HMR 的状态保留边界和编译模型不同。
+SwiftUI Preview 可以快速预览和交互，底层可能使用增量构建、动态替换，也可能直接重启预览。它和 Flutter Stateful Hot Reload、前端 HMR 的编译方式不同，状态能否留下也不能一概而论。
 
 工程上不要承诺：
 
@@ -588,7 +581,7 @@ SwiftUI Preview 能提供快速预览、交互和调试体验，底层会利用�
 4. 关闭稳定身份；
 5. 重复操作，观察 `@State` 跟着数组位置走。
 
-它让“Identity 决定 State Lifetime”从一句概念变成可见现象。
+一轮操作下来，计数究竟跟着 Tag 走还是跟着位置走，会非常直观。
 
 ## 十三、常见误区与过期知识
 
@@ -627,14 +620,14 @@ SwiftUI 是新 App 的优先方向，但 UIKit 仍广泛存在于系统能力、
 
 ## 小结
 
-从 Frame 到 Auto Layout，再到 SwiftUI，变化不是“语法越来越短”这么简单：
+Frame、Auto Layout 和 SwiftUI 处理布局的出发点不同：
 
 - Frame 直接给出几何结果；
 - Auto Layout 声明视图间关系；
 - Stack 把一组关系抽象为容器规则；
 - SwiftUI 把 UI、状态依赖、身份和布局统一放入声明式模型。
 
-对前端专家而言，最值得迁移的是 `UI = f(state)`、稳定 Key 和依赖范围；最需要重新学习的是 SwiftUI View Value、Identity/Lifetime，以及 Proposal/Response 布局。
+如果你从前端转过来，可以直接带走 `UI = f(state)`、稳定 Key 和缩小依赖范围这些经验。需要放下的是“View 等于节点”和“VStack 等于 Flexbox”的直译习惯。SwiftUI 的 View Value、Identity/Lifetime、Proposal/Response 得重新学一遍，这部分省不了。
 
 ## 检查题
 

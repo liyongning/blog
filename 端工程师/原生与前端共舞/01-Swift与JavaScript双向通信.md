@@ -7,9 +7,9 @@
 
 ## 本讲要解决的问题
 
-前端工程师第一次接触 Hybrid App，往往会把问题理解为：“怎样让 JavaScript 调一个 Swift 方法？”
+第一次做 Hybrid App，很容易盯着一个问题：“怎样让 JavaScript 调到 Swift？”
 
-这只是最表层的问题。真正进入生产环境后，你要回答的是：
+这个 Demo 通常半小时就能跑起来。麻烦都在后面：
 
 - JavaScript 究竟运行在哪个虚拟机和执行环境里？
 - Swift 和 JavaScript 的值如何转换，谁持有谁？
@@ -18,9 +18,7 @@
 - JavaScriptCore 和 WKWebView 都运行 JavaScript，为什么通信方法完全不同？
 - React Native 使用 JavaScript，是不是也依赖 iOS 的 JavaScriptCore？
 
-如果只实现一个全局函数，Demo 很快能跑起来；如果没有协议、线程、内存和安全模型，业务越多，Bridge 越像一个没有类型系统、没有权限控制的远程调用系统。
-
-本讲的目标就是把这个系统补完整。
+只挂一个全局函数当然能用。等方法多起来，它很快就会变成一套没有类型检查、没有权限控制的 RPC。下面从运行时开始，一层层把缺的部分补上。
 
 ## 一、先用前端知识建立直觉
 
@@ -41,7 +39,7 @@ JavaScript + DOM + fetch + timer + storage + rendering
 
 JavaScriptCore 是 WebKit 使用的 JavaScript 引擎，也是 Apple 对 App 开放的系统框架。把 JavaScriptCore 嵌入 App 后，你首先得到的是 ECMAScript 执行能力，而不是一个隐藏的浏览器。
 
-这和 Node.js 使用 V8、再由 Node 提供文件系统和网络 API 是同一种分层思路：
+Node.js 也是相似的分层：V8 执行 JavaScript，文件系统和网络 API 由 Node 提供。
 
 ```mermaid
 flowchart LR
@@ -63,13 +61,13 @@ ECMAScript 规范里有 Realm 的概念：每个 Realm 拥有自己的全局对�
 - Swift 可以向它的全局对象写入宿主能力；
 - 执行脚本会在该 Context 中产生 `JSValue`。
 
-但不要直接写下 `JSContext === Realm`：
+不过，`JSContext` 不能直接等同于 Realm：
 
 - `JSContext` 是 JavaScriptCore 的宿主 API 抽象；
 - Realm 是 ECMAScript 规范概念；
 - VM、线程、GC 和跨 Context 传值规则由 JavaScriptCore API 进一步规定。
 
-类比是入口，不是结论。
+用 Realm 帮助入门就够了，继续讨论线程、GC 和跨 Context 传值时，要回到 JavaScriptCore 自己的规则。
 
 ## 二、JavaScriptCore 的三层对象
 
@@ -90,10 +88,10 @@ ECMAScript 规范里有 Realm 的概念：每个 Realm 拥有自己的全局对�
 - 可以把数据编码为字符串、Data 或普通 Swift 值，再通过消息传递；
 - 需要并发执行 JavaScript 时，应使用不同 VM。
 
-Apple 当前文档的准确说法是：JavaScriptCore API 是线程安全的，可以从不同线程创建值或执行脚本；但是其他试图使用同一 VM 的线程必须等待。它并不是“一个 VM 永久绑定一个原生线程”。  
+Apple 文档写得很清楚：JavaScriptCore API 是线程安全的，可以从不同线程创建值或执行脚本；同一 VM 忙碌时，其他线程仍要等待。所以，一个 VM 并不永久绑定某个原生线程，但它也不会替你并行执行两段 JavaScript。
 参考：[JSVirtualMachine](https://developer.apple.com/documentation/javascriptcore/jsvirtualmachine)
 
-对前端工程师来说，它更接近：
+可以暂时把它想成：
 
 ```text
 一个只能串行执行任务、内部拥有独立对象图的 Worker Runtime
@@ -124,7 +122,7 @@ unitPrice * count;
 print(result?.toInt32() ?? 0) // 597
 ```
 
-需要注意两个细节。
+这里有两个容易写错的地方。
 
 第一，`evaluateScript` 是 `JSContext` 的方法，不是 `JSValue` 的方法。它返回脚本生成的最后一个 JavaScript 值；脚本也可能返回 `undefined`。  
 参考：[JSContext.evaluateScript](https://developer.apple.com/documentation/javascriptcore/jscontext/evaluatescript(_:))
@@ -137,7 +135,7 @@ context.exceptionHandler = { _, exception in
 }
 ```
 
-生产项目还应给 Context 设置可识别名称和脚本 Source URL，方便 Safari Web Inspector 定位异常来源。
+项目里最好再给 Context 设置名称，并为脚本提供 Source URL。否则 Safari Web Inspector 里只剩一堆难以定位的匿名代码。
 
 ### 3. `JSValue`：带有 Context 身份的 JavaScript 值
 
@@ -254,9 +252,7 @@ context.setObject(
 )
 ```
 
-为什么写的是 Swift，代码里却出现 `@objc`、`NSObject`？
-
-因为 JavaScriptCore 的高级对象导出机制建立在 Objective-C Runtime 可见性之上。Swift 是现代 iOS 业务开发的主语言，但跨语言动态调用仍需要一套运行时可以发现的方法签名。这正是今天仍要理解 Objective-C 边界的典型场景。
+代码明明是 Swift，为什么还出现 `@objc` 和 `NSObject`？因为 `JSExport` 依赖 Objective-C Runtime 能发现的方法签名。新业务可以继续用 Swift 写，但走到这种动态互操作边界时，Objective-C 的运行时规则还在。
 
 工程上不要导出一个无所不能的 `AppService`。按能力拆分：
 
@@ -300,9 +296,7 @@ final class CallbackOwner: NSObject {
 }
 ```
 
-完整实现还要在所有者生命周期结束时移除 managed reference。关键不是背 API，而是记住：
-
-> 跨 ARC 和 GC 保存引用时，必须把对象图告诉双方，不能假设其中一套回收器能看懂另一套的强引用。
+所有者销毁时还要移除 managed reference。这里不必死记 API；只要跨 ARC 和 GC 长期保存引用，就要明确告诉运行时谁在拥有谁。两套回收机制不会自动看懂对方的对象图。
 
 ## 五、为什么 WKWebView 不能直接使用页面的 `JSContext`
 
@@ -356,7 +350,7 @@ final class MessageHandler: NSObject, WKScriptMessageHandler {
 
 ## 六、Bridge 首先是协议，其次才是调用
 
-把 Bridge 当成 RPC，可以得到一个更可靠的模型。
+先把 Bridge 当作一套小型 RPC。这样一来，请求、响应和失败状态都容易说清楚。
 
 ### 1. 请求和响应
 
@@ -417,7 +411,7 @@ stateDiagram-v2
 - `TIMEOUT`：没有在截止时间内完成；
 - `CONTEXT_DESTROYED`：导航或页面销毁。
 
-把所有错误都转成字符串，会让监控、重试和用户提示无法分工。
+如果所有错误最后只剩一段字符串，监控无法聚合，重试策略和用户提示也只能靠猜。
 
 ## 七、JavaScriptCore、WKWebView 与跨端引擎怎么选
 
@@ -431,7 +425,7 @@ stateDiagram-v2
 React Native 的历史版本可以使用 JavaScriptCore，但从 React Native 0.70 起 Hermes 成为默认 JavaScript 引擎；现代新架构围绕 JSI、Fabric 和 TurboModules 展开，不能继续用“React Native 就是 JavaScriptCore + JSON Bridge”解释。  
 参考：[Hermes as the Default](https://reactnative.dev/blog/2022/07/08/hermes-as-the-default)、[React Native New Architecture](https://reactnative.dev/architecture/landing-page)
 
-选运行时首先看你需要哪种宿主能力，不要只比较 JavaScript 引擎跑一个循环的成绩。
+运行时选型先看宿主能力。拿几个引擎跑循环做横向成绩单，对这类决定帮助不大。
 
 ## 八、最小可运行实验
 
@@ -449,7 +443,7 @@ React Native 的历史版本可以使用 JavaScriptCore，但从 React Native 0.
 
 再点击“触发 JavaScript 异常”，观察异常统一进入 `exceptionHandler`。
 
-实验刻意把 `JavaScriptRuntime` 收敛到 `MainActor`。这不是说 JavaScriptCore 只能运行在主线程，而是明确当前对象的线程契约。生产项目如果执行重计算，应创建后台队列拥有的独立 VM，不要把同一个 Context 在多个执行器之间随意搬运。
+实验把 `JavaScriptRuntime` 放在 `MainActor`，是为了让线程约束一眼可见，并非 JavaScriptCore 只能跑在主线程。脚本计算较重时，创建一个由后台队列独占的 VM 会更稳妥。不要让同一个 Context 在多个执行器之间来回漂移。
 
 ## 九、常见误区与过期知识
 
@@ -471,7 +465,7 @@ WKWebView 是进程隔离的 Web 容器，核心通信模型是序列化消息�
 
 ### 误区 5：能暴露的方法越多，Bridge 越强
 
-暴露面越大，兼容、权限、审核和攻击面越大。Bridge 的质量体现在协议稳定和能力最小化，而不是“Native API 全映射”。
+Native API 映射得越多，兼容和权限问题越难收拾，攻击面也会跟着长。好的 Bridge 通常很克制：协议稳定，开放的方法不多，而且每项能力都有明确用途。
 
 ## 十、工程实践清单
 
@@ -489,16 +483,9 @@ WKWebView 是进程隔离的 Web 容器，核心通信模型是序列化消息�
 
 ## 小结
 
-JavaScriptCore 给 Swift 提供了嵌入 JavaScript 的能力；WKWebView 给 App 提供了完整 Web 容器。它们都可以让 JavaScript 与原生协作，但一个是同进程嵌入式运行时，一个是跨进程 Web 内容通信。
+JavaScriptCore 是同进程的嵌入式运行时，WKWebView 是跨进程 Web 容器。两者都能让 JavaScript 和 Swift 协作，通信方式却不一样。
 
-真正可靠的 Bridge 需要四个模型：
-
-1. **运行时模型**：VM、Context、线程和进程边界；
-2. **值与生命周期模型**：转换、Context 身份、ARC 与 GC；
-3. **协议模型**：ID、版本、方法、结果和错误；
-4. **能力模型**：白名单、权限、审计和最小暴露。
-
-理解这四层以后，你学任何 Hybrid 或跨端框架，都不会只停留在“怎样调通一个方法”。
+做 Bridge 时，我会分四张图来看：VM、Context、线程和进程放在运行时图里；值转换、ARC 与 GC 放在对象图里；请求 ID、版本和错误属于协议；最后再单独画出能力白名单与权限。少一张，问题通常不会马上暴露，但会在页面切换、并发调用或权限收紧时找上门。
 
 ## 检查题
 
@@ -518,4 +505,3 @@ JavaScriptCore 给 Swift 提供了嵌入 JavaScript 的能力；WKWebView 给 Ap
 - [WebKit：JavaScriptCore 架构](https://docs.webkit.org/Deep%20Dive/JSC/JavaScriptCore.html)
 - [WebKit：WebKit2 多进程架构](https://docs.webkit.org/Deep%20Dive/Architecture/WebKit2.html)
 - [React Native：Bundled Hermes](https://reactnative.dev/architecture/bundled-hermes)
-
