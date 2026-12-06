@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 492" width="1000" height="492">
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, sans-serif; fill: #1f2328; }
+    .title { font-size: 20px; font-weight: 700; }
+    .sub { font-size: 13.5px; fill: #57606a; }
+    .zh { font-size: 14px; font-weight: 700; fill: #334155; }
+    .zs { font-size: 12px; fill: #64748b; }
+    .nh { font-size: 16px; font-weight: 700; }
+    .nb { font-size: 12.5px; fill: #475569; }
+    .al { font-size: 12px; font-weight: 600; }
+    .note { font-size: 13px; fill: #334155; }
+    .step { font-size: 12.5px; fill: #334155; }
+  </style>
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="492" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="32" y="40" class="title">反向隧道：外面连不进来，就让内网主动连出去</text>
+  <text x="32" y="64" class="sub">建连方向是 内 → 外，业务流量是 外 → 内，两者方向相反</text>
+
+  <!-- Left Zone: Public Network -->
+  <rect x="32" y="88" width="486" height="318" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="50" y="114" class="zh">公网环境</text>
+  <text x="118" y="114" class="zs">（外部可直接访问）</text>
+
+  <!-- Right Zone: Private Network -->
+  <rect x="698" y="88" width="270" height="318" rx="14" fill="#f2fbf6" stroke="#86efac" stroke-width="1.5"/>
+  <text x="716" y="114" class="zh" style="fill:#065f46">内网 / 本地网络</text>
+  <text x="716" y="134" class="zs" style="fill:#047857">无公网 IP，防火墙禁外部直连</text>
+
+  <!-- Firewall Divider -->
+  <line x1="608" y1="122" x2="608" y2="404" stroke="#ef4444" stroke-width="2" stroke-dasharray="6 5"/>
+  <rect x="546" y="96" width="124" height="26" rx="13" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="608" y="113.5" class="al" text-anchor="middle" style="fill:#dc2626">跨网段 / 防火墙</text>
+
+  <!-- Node A: External User -->
+  <rect x="48" y="190" width="150" height="128" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/>
+  <text x="123" y="228" class="nh" text-anchor="middle">外部用户</text>
+  <text x="123" y="253" class="nb" text-anchor="middle">访问绑定域名</text>
+  <text x="123" y="276" class="nb" text-anchor="middle">发起业务请求</text>
+
+  <!-- Node B: Public Reverse Proxy -->
+  <rect x="288" y="176" width="212" height="156" rx="12" fill="#eef5ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="394" y="210" class="nh" text-anchor="middle" style="fill:#1d4ed8">公网服务器</text>
+  <text x="394" y="234" class="nb" text-anchor="middle" style="fill:#1e40af">反向代理 + 隧道入口</text>
+  <rect x="315" y="250" width="158" height="26" rx="6" fill="#dbeafe"/>
+  <text x="394" y="267.5" class="al" text-anchor="middle" style="fill:#1d4ed8">有公网 IP / 绑定域名</text>
+  <text x="394" y="302" class="nb" text-anchor="middle">接住外部流量，沿隧道转发</text>
+
+  <!-- Node C: Private Origin Server -->
+  <rect x="718" y="176" width="232" height="156" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="834" y="210" class="nh" text-anchor="middle" style="fill:#047857">你的源服务器</text>
+  <text x="834" y="234" class="nb" text-anchor="middle" style="fill:#065f46">业务服务 + 隧道客户端</text>
+  <rect x="742" y="250" width="184" height="26" rx="6" fill="#d1fae5"/>
+  <text x="834" y="267.5" class="al" text-anchor="middle" style="fill:#047857">主动往外连，无需公网端口</text>
+  <text x="834" y="302" class="nb" text-anchor="middle">公司内网 / 家里电脑等</text>
+
+  <!-- Arrows: User <-> Public Proxy -->
+  <line x1="198" y1="234" x2="284" y2="234" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <text x="243" y="224" class="al" text-anchor="middle" style="fill:#1d4ed8">② 请求</text>
+
+  <line x1="288" y1="274" x2="202" y2="274" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr-gray)"/>
+  <text x="243" y="294" class="al" text-anchor="middle" style="fill:#64748b">④ 响应</text>
+
+  <!-- Blocked Direct Connection Attempt -->
+  <path d="M440,176 L440,154 L594,154" fill="none" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <circle cx="608" cy="154" r="11" fill="#fef2f2" stroke="#ef4444" stroke-width="1.8"/>
+  <text x="608" y="158.5" class="al" text-anchor="middle" style="fill:#dc2626">✕</text>
+  <rect x="466" y="131" width="104" height="20" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="518" y="145" class="al" text-anchor="middle" style="fill:#dc2626">主动连不上内网</text>
+
+  <!-- Reverse Tunnel Pipe piercing the firewall -->
+  <rect x="500" y="186" width="218" height="136" rx="14" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.8"/>
+
+  <!-- Step 1 inside tunnel: Outbound connection (Right -> Left) -->
+  <text x="609" y="209" class="al" text-anchor="middle" style="fill:#6d28d9">① 主动建连（内 → 外）</text>
+  <line x1="706" y1="224" x2="514" y2="224" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arr-purple)"/>
+
+  <!-- Tunnel Center Label -->
+  <rect x="536" y="241" width="146" height="24" rx="12" fill="#ede9fe" stroke="#c4b5fd" stroke-width="1"/>
+  <text x="609" y="257.5" class="al" text-anchor="middle" style="fill:#5b21b6">反向隧道（长连接）</text>
+
+  <!-- Step 3 inside tunnel: Business traffic (Left -> Right) -->
+  <line x1="512" y1="283" x2="704" y2="283" stroke="#059669" stroke-width="2.5" marker-end="url(#arr-green)"/>
+  <text x="609" y="305" class="al" text-anchor="middle" style="fill:#047857">③ 顺隧道转发（外 → 内）</text>
+
+  <!-- Bottom workflow summary inside zones -->
+  <rect x="48" y="352" width="452" height="38" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="274" y="375.5" class="step" text-anchor="middle"><tspan font-weight="700" fill="#047857">流量阶段：</tspan>用户连公网反代，请求经隧道进内网，响应原路返回</text>
+
+  <rect x="718" y="352" width="232" height="38" rx="8" fill="#ffffff" stroke="#bbf7d0" stroke-width="1"/>
+  <text x="834" y="375.5" class="step" text-anchor="middle"><tspan font-weight="700" fill="#6d28d9">建连阶段：</tspan>内网先主动打通隧道</text>
+
+  <!-- Bottom Callout -->
+  <rect x="32" y="424" width="936" height="44" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="500" y="451" class="note" text-anchor="middle">常见工具：frp、Cloudflare Tunnel、SSH 反向端口转发（ssh -R）；Tailscale 也是靠打隧道让跨网段节点互通。</text>
+</svg>

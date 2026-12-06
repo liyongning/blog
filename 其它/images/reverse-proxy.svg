@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 376" width="1000" height="376">
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, sans-serif; fill: #1f2328; }
+    .title { font-size: 20px; font-weight: 700; }
+    .sub { font-size: 13.5px; fill: #57606a; }
+    .tag { font-size: 12.5px; font-weight: 600; fill: #047857; }
+    .nh { font-size: 16.5px; font-weight: 700; }
+    .nb { font-size: 13px; fill: #475569; }
+    .al { font-size: 12.5px; font-weight: 600; }
+    .note { font-size: 13.5px; fill: #334155; }
+    .badge { font-size: 12px; font-weight: 600; fill: #b45309; }
+  </style>
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="376" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="32" y="40" class="title">反向代理：替服务端接客，隐藏服务端</text>
+  <text x="32" y="64" class="sub">代理节点站在服务端这一侧，客户端只请求域名入口，不知道背后的源服务器</text>
+
+  <!-- Node 1: External User -->
+  <rect x="32" y="142" width="212" height="126" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/>
+  <text x="138" y="176" class="nh" text-anchor="middle">外部用户</text>
+  <text x="138" y="201" class="nb" text-anchor="middle">浏览器 / App 等客户端</text>
+  <text x="138" y="232" class="nb" text-anchor="middle">只知道对外域名</text>
+
+  <!-- Server Side Group -->
+  <rect x="404" y="88" width="564" height="202" rx="14" fill="#f2fbf6" stroke="#6ee7b7" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="420" y="99" width="212" height="26" rx="13" fill="#d1fae5"/>
+  <text x="526" y="116.5" class="tag" text-anchor="middle">服务端侧（代理为服务端接客）</text>
+
+  <!-- Node 2: Reverse Proxy -->
+  <rect x="422" y="142" width="216" height="126" rx="12" fill="#eef5ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="530" y="176" class="nh" text-anchor="middle" style="fill:#1d4ed8">反向代理服务器</text>
+  <text x="530" y="201" class="nb" text-anchor="middle" style="fill:#1e40af">绑定域名 · HTTP / HTTPS</text>
+  <text x="530" y="232" class="nb" text-anchor="middle">如 Nginx / 云网关</text>
+
+  <!-- Node 3: Origin Server -->
+  <rect x="744" y="142" width="206" height="126" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+  <text x="847" y="176" class="nh" text-anchor="middle" style="fill:#047857">你的源服务器</text>
+  <text x="847" y="201" class="nb" text-anchor="middle" style="fill:#065f46">运行业务服务</text>
+  <rect x="777" y="220" width="140" height="26" rx="13" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+  <text x="847" y="237.5" class="badge" text-anchor="middle">真实地址被隐藏</text>
+
+  <!-- Arrows: User <-> Reverse Proxy -->
+  <line x1="244" y1="186" x2="418" y2="186" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <text x="332" y="175" class="al" text-anchor="middle" style="fill:#1d4ed8">① 请求域名入口</text>
+
+  <line x1="422" y1="228" x2="248" y2="228" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr-gray)"/>
+  <text x="332" y="248" class="al" text-anchor="middle" style="fill:#64748b">④ 返回响应</text>
+
+  <!-- Arrows: Reverse Proxy <-> Origin -->
+  <line x1="638" y1="186" x2="740" y2="186" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <text x="691" y="175" class="al" text-anchor="middle" style="fill:#047857">② 转发流量</text>
+
+  <line x1="744" y1="228" x2="642" y2="228" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr-gray)"/>
+  <text x="691" y="248" class="al" text-anchor="middle" style="fill:#64748b">③ 返回数据</text>
+
+  <!-- Bottom Callout -->
+  <rect x="32" y="308" width="936" height="44" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="500" y="335" class="note" text-anchor="middle">前提：反向代理服务器必须能主动连上源服务器（比如同在一个内网，或源服务器网络可达）。</text>
+</svg>

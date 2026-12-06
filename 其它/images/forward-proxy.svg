@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 376" width="1000" height="376">
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, sans-serif; fill: #1f2328; }
+    .title { font-size: 20px; font-weight: 700; }
+    .sub { font-size: 13.5px; fill: #57606a; }
+    .tag { font-size: 12.5px; font-weight: 600; fill: #1d4ed8; }
+    .nh { font-size: 16.5px; font-weight: 700; }
+    .nb { font-size: 13px; fill: #475569; }
+    .al { font-size: 12.5px; font-weight: 600; }
+    .note { font-size: 13.5px; fill: #334155; }
+    .badge { font-size: 12px; font-weight: 600; fill: #b45309; }
+  </style>
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="376" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="32" y="40" class="title">正向代理：替客户端出面，隐藏客户端</text>
+  <text x="32" y="64" class="sub">代理节点站在客户端这一侧，目标服务只能看到代理节点的 IP</text>
+
+  <!-- Client Side Group -->
+  <rect x="32" y="88" width="548" height="202" rx="14" fill="#f5f9ff" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="48" y="99" width="212" height="26" rx="13" fill="#dbeafe"/>
+  <text x="154" y="116.5" class="tag" text-anchor="middle">客户端侧（代理为客户端工作）</text>
+
+  <!-- Node 1: Client -->
+  <rect x="50" y="142" width="200" height="126" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/>
+  <text x="150" y="176" class="nh" text-anchor="middle">你的电脑</text>
+  <text x="150" y="201" class="nb" text-anchor="middle">客户端 · 国内 IP</text>
+  <rect x="86" y="220" width="128" height="26" rx="13" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+  <text x="150" y="237.5" class="badge" text-anchor="middle">真实 IP 被隐藏</text>
+
+  <!-- Node 2: Forward Proxy -->
+  <rect x="352" y="142" width="210" height="126" rx="12" fill="#eef5ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="457" y="176" class="nh" text-anchor="middle" style="fill:#1d4ed8">正向代理节点</text>
+  <text x="457" y="201" class="nb" text-anchor="middle" style="fill:#1e40af">日本 / 美区等海外节点</text>
+  <text x="457" y="232" class="nb" text-anchor="middle">代客户端向外发起请求</text>
+
+  <!-- Node 3: Target Server -->
+  <rect x="752" y="142" width="216" height="126" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+  <text x="860" y="176" class="nh" text-anchor="middle" style="fill:#047857">目标服务</text>
+  <text x="860" y="201" class="nb" text-anchor="middle" style="fill:#065f46">如 Claude Code</text>
+  <text x="860" y="232" class="nb" text-anchor="middle">只看到代理节点 IP</text>
+
+  <!-- Arrows: Client <-> Proxy -->
+  <line x1="250" y1="186" x2="348" y2="186" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <text x="301" y="175" class="al" text-anchor="middle" style="fill:#1d4ed8">① 发起请求</text>
+
+  <line x1="352" y1="228" x2="254" y2="228" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr-gray)"/>
+  <text x="301" y="248" class="al" text-anchor="middle" style="fill:#64748b">④ 返回结果</text>
+
+  <!-- Arrows: Proxy <-> Target -->
+  <line x1="562" y1="186" x2="748" y2="186" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <text x="657" y="175" class="al" text-anchor="middle" style="fill:#1d4ed8">② 代为请求（海外 IP）</text>
+
+  <line x1="752" y1="228" x2="566" y2="228" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr-gray)"/>
+  <text x="657" y="248" class="al" text-anchor="middle" style="fill:#64748b">③ 返回响应</text>
+
+  <!-- Bottom Callout -->
+  <rect x="32" y="308" width="936" height="44" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="500" y="335" class="note" text-anchor="middle">客户端主动配置并使用代理；在目标服务眼里，发出请求的是海外代理节点，而不是你本地的机器。</text>
+</svg>
