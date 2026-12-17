@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 680" width="1180" height="680">
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; fill: #1f2328; }
+    .title { font-size: 20px; font-weight: 600; }
+    .subtitle { font-size: 13px; fill: #57606a; }
+    .outer-label { font-size: 15px; font-weight: 600; fill: #2557a7; }
+    .core-title { font-size: 17px; font-weight: 600; fill: #5a32a3; }
+    .p-title { font-size: 14.5px; font-weight: 600; }
+    .p-en { font-size: 11.5px; fill: #57606a; font-family: "SF Mono", Menlo, Consolas, monospace; }
+    .p-desc { font-size: 12px; fill: #424a53; }
+    .edge-lbl { font-size: 11.5px; fill: #57606a; }
+    .side-title { font-size: 14px; font-weight: 600; }
+    .outer-box { fill: #f6f9fe; stroke: #4a7fd4; stroke-width: 2; }
+    .core-box { fill: #f9f5ff; stroke: #7c4dcc; stroke-width: 2.2; }
+    .side-box { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1.5; }
+    .card-blue { fill: #ffffff; stroke: #4a7fd4; stroke-width: 1.6; }
+    .card-green { fill: #ffffff; stroke: #2f9e5b; stroke-width: 1.6; }
+    .card-amber { fill: #ffffff; stroke: #d97706; stroke-width: 1.6; }
+    .card-red { fill: #ffffff; stroke: #cf222e; stroke-width: 1.6; }
+    .card-teal { fill: #ffffff; stroke: #0d9488; stroke-width: 1.6; }
+    .badge-blue { fill: #eaf2ff; }
+    .badge-green { fill: #e9f7ee; }
+    .badge-amber { fill: #fff4e5; }
+    .badge-red { fill: #ffebe9; }
+    .badge-teal { fill: #e6f7f5; }
+    .arr { stroke: #4a7fd4; stroke-width: 1.8; fill: none; }
+    .arr-green { stroke: #2f9e5b; stroke-width: 1.6; fill: none; }
+    .arr-red { stroke: #cf222e; stroke-width: 1.6; fill: none; }
+    .arr-amber { stroke: #d97706; stroke-width: 1.6; fill: none; }
+    .arr-teal { stroke: #0d9488; stroke-width: 1.8; fill: none; }
+    .arr-dash { stroke: #6e7781; stroke-width: 1.5; fill: none; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#4a7fd4"/></marker>
+    <marker id="mg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#2f9e5b"/></marker>
+    <marker id="mgs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M9,1 L0,5 L9,9 z" fill="#2f9e5b"/></marker>
+    <marker id="mr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#cf222e"/></marker>
+    <marker id="mrs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M9,1 L0,5 L9,9 z" fill="#cf222e"/></marker>
+    <marker id="ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#d97706"/></marker>
+    <marker id="mt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#0d9488"/></marker>
+    <marker id="mk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#6e7781"/></marker>
+  </defs>
+
+  <rect width="1180" height="680" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <text x="36" y="40" class="title">剥开工程化外层：支撑常驻智能体的 5 大核心原语</text>
+  <text x="36" y="64" class="subtitle">内层负责单次 Run 的推理与执行，外层由 5 大原语组成闭环：休眠 → 唤醒 → 执行 → 存状态 → 交付或静默 → 休眠</text>
+
+  <!-- 左侧：外部输入源 -->
+  <rect x="28" y="302" width="136" height="176" rx="12" class="side-box"/>
+  <text x="96" y="332" class="side-title" text-anchor="middle">外部输入源</text>
+  <rect x="44" y="348" width="104" height="30" rx="6" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="96" y="368" class="p-desc" text-anchor="middle">微信 / IM</text>
+  <rect x="44" y="388" width="104" height="30" rx="6" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="96" y="408" class="p-desc" text-anchor="middle">手机语音</text>
+  <rect x="44" y="428" width="104" height="30" rx="6" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="96" y="448" class="p-desc" text-anchor="middle">Webhook / 回调</text>
+
+  <!-- 右侧：用户触达 -->
+  <rect x="1016" y="274" width="136" height="176" rx="12" class="side-box"/>
+  <text x="1084" y="304" class="side-title" text-anchor="middle">触达用户</text>
+  <rect x="1032" y="322" width="104" height="44" rx="6" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="1084" y="341" class="p-desc" text-anchor="middle">结果通知</text>
+  <text x="1084" y="357" class="edge-lbl" text-anchor="middle">微信 / 飞书 / 邮件</text>
+  <rect x="1032" y="378" width="104" height="44" rx="6" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="1084" y="397" class="p-desc" text-anchor="middle">审批交互卡片</text>
+  <text x="1084" y="413" class="edge-lbl" text-anchor="middle">高危操作人工拍板</text>
+
+  <!-- 外层：5 大原语工程架构 -->
+  <rect x="196" y="88" width="788" height="516" rx="22" class="outer-box"/>
+  <text x="220" y="118" class="outer-label">外层 · 工程化架构（5 大核心原语）</text>
+
+  <!-- 原语 2：定时器（左上） -->
+  <rect x="218" y="138" width="196" height="114" rx="12" class="card-amber"/>
+  <rect x="230" y="149" width="24" height="22" rx="6" class="badge-amber"/>
+  <text x="242" y="165" class="p-title" text-anchor="middle" style="fill:#b45309">2</text>
+  <text x="262" y="165" class="p-title">定时器</text>
+  <text x="316" y="165" class="p-en">Timers</text>
+  <text x="232" y="191" class="p-desc">• 周期计划（Schedules）</text>
+  <text x="232" y="211" class="p-desc">• 单次跟进（Follow-ups）</text>
+  <text x="232" y="234" class="edge-lbl">Scheduler 轮询到点后推事件</text>
+
+  <!-- 原语 3：持久化记忆（正上方） -->
+  <rect x="456" y="132" width="284" height="106" rx="12" class="card-green"/>
+  <rect x="470" y="143" width="24" height="22" rx="6" class="badge-green"/>
+  <text x="482" y="159" class="p-title" text-anchor="middle" style="fill:#1f7a44">3</text>
+  <text x="502" y="159" class="p-title">持久化记忆层</text>
+  <text x="598" y="159" class="p-en">Memory</text>
+  <text x="470" y="185" class="p-desc">用户指令 · 用户笔记 · 历史消息 · 任务进度</text>
+  <text x="470" y="205" class="p-desc">持久化目录 + 后台定期整理（Dreaming）</text>
+  <text x="470" y="225" class="edge-lbl">只存外部查不到的信息，按索引按需加载</text>
+
+  <!-- 原语 1：事件收件箱（左下） -->
+  <rect x="218" y="330" width="196" height="132" rx="12" class="card-blue"/>
+  <rect x="230" y="341" width="24" height="22" rx="6" class="badge-blue"/>
+  <text x="242" y="357" class="p-title" text-anchor="middle" style="fill:#2557a7">1</text>
+  <text x="262" y="357" class="p-title">事件收件箱</text>
+  <text x="342" y="357" class="p-en">Inbox</text>
+  <text x="232" y="383" class="p-desc">唯一输入源（持久化事件表）</text>
+  <text x="232" y="403" class="p-desc">• Handler 快速落库与去重</text>
+  <text x="232" y="423" class="p-desc">• 单 Worker 串行取事件唤醒</text>
+  <text x="232" y="445" class="edge-lbl">支持合并连续消息与失败重试</text>
+
+  <!-- 内层：通用 Agent 内核（正中心） -->
+  <rect x="476" y="302" width="244" height="122" rx="16" class="core-box"/>
+  <text x="598" y="332" class="core-title" text-anchor="middle">内层 · 通用 Agent 内核</text>
+  <text x="598" y="356" class="p-desc" text-anchor="middle">单次 Run 推理循环 + 工具执行</text>
+  <rect x="498" y="372" width="200" height="34" rx="8" fill="#ffffff" stroke="#c5b3ee"/>
+  <text x="598" y="394" class="p-desc" text-anchor="middle" style="fill:#5a32a3;font-weight:500">唤醒 → 干活 → 存状态 → 休眠</text>
+
+  <!-- 原语 4：权限与安全（正下方） -->
+  <rect x="456" y="476" width="284" height="112" rx="12" class="card-red"/>
+  <rect x="470" y="487" width="24" height="22" rx="6" class="badge-red"/>
+  <text x="482" y="503" class="p-title" text-anchor="middle" style="fill:#b91c1c">4</text>
+  <text x="502" y="503" class="p-title">权限与安全层</text>
+  <text x="598" y="503" class="p-en">Permissions</text>
+  <text x="470" y="528" class="p-desc">• 凭证代理：外部注入密钥，Agent 不可见</text>
+  <text x="470" y="548" class="p-desc">• 自动审查：分类器拦截高危动作</text>
+  <text x="470" y="568" class="p-desc">• 延迟调用：挂起休眠，等人工审批后唤醒</text>
+
+  <!-- 原语 5：发件箱（右侧） -->
+  <rect x="766" y="294" width="198" height="138" rx="12" class="card-teal"/>
+  <rect x="778" y="305" width="24" height="22" rx="6" class="badge-teal"/>
+  <text x="790" y="321" class="p-title" text-anchor="middle" style="fill:#0f766e">5</text>
+  <text x="810" y="321" class="p-title">发件箱</text>
+  <text x="864" y="321" class="p-en">Outbox</text>
+  <text x="780" y="347" class="p-desc">• 主动静默：无事不打扰</text>
+  <text x="780" y="367" class="p-desc">• 门禁流控：限频、合并、合规</text>
+  <text x="780" y="387" class="p-desc">• 分发器：异步投递与重试</text>
+  <text x="780" y="413" class="edge-lbl">出口：发消息 / 等审批 / 静默</text>
+
+  <!-- 连线区域 -->
+  <!-- 外部输入 -> 1 事件收件箱 -->
+  <line x1="164" y1="396" x2="212" y2="396" class="arr" marker-end="url(#mb)"/>
+
+  <!-- 2 定时器 -> 1 事件收件箱 -->
+  <line x1="276" y1="252" x2="276" y2="324" class="arr-amber" marker-end="url(#ma)"/>
+  <text x="284" y="293" class="edge-lbl" style="fill:#b45309">到点写入事件</text>
+
+  <!-- 1 事件收件箱 -> 内核 -->
+  <line x1="414" y1="376" x2="470" y2="376" class="arr" marker-end="url(#mb)"/>
+  <text x="442" y="364" class="edge-lbl" text-anchor="middle" style="fill:#2557a7">唤醒</text>
+
+  <!-- 内核 -> 2 定时器（从内核左上拐进定时器底部右侧，空间充裕） -->
+  <path d="M 476 322 L 434 322 L 434 282 L 386 282 L 386 258" class="arr-amber" marker-end="url(#ma)"/>
+  <text x="444" y="274" class="edge-lbl" text-anchor="middle" style="fill:#b45309">设定跟进</text>
+
+  <!-- 内核 <-> 3 持久化记忆 -->
+  <line x1="598" y1="244" x2="598" y2="296" class="arr-green" marker-start="url(#mgs)" marker-end="url(#mg)"/>
+  <text x="608" y="274" class="edge-lbl" style="fill:#1f7a44">读上下文 / 写记忆</text>
+
+  <!-- 内核 <-> 4 权限与安全 -->
+  <line x1="598" y1="430" x2="598" y2="470" class="arr-red" marker-start="url(#mrs)" marker-end="url(#mr)"/>
+  <text x="608" y="454" class="edge-lbl" style="fill:#b91c1c">工具调用安检 / 挂起</text>
+
+  <!-- 内核 -> 5 发件箱 -->
+  <line x1="720" y1="363" x2="760" y2="363" class="arr-teal" marker-end="url(#mt)"/>
+  <text x="740" y="351" class="edge-lbl" text-anchor="middle" style="fill:#0f766e">交付</text>
+
+  <!-- 4 权限与安全 -> 5 发件箱（审批卡片） -->
+  <path d="M 740 532 L 865 532 L 865 438" class="arr-red" stroke-dasharray="4 3" marker-end="url(#mr)"/>
+  <text x="874" y="490" class="edge-lbl" style="fill:#b91c1c">推审批卡片</text>
+
+  <!-- 5 发件箱 -> 触达用户 -->
+  <line x1="964" y1="363" x2="1010" y2="363" class="arr-teal" marker-end="url(#mt)"/>
+
+  <!-- 闭环反馈：用户回复 / 审批确认 -> 回到 1 事件收件箱 -->
+  <path d="M 1084 450 L 1084 640 L 316 640 L 316 468" class="arr-dash" marker-end="url(#mk)"/>
+  <rect x="520" y="627" width="360" height="24" rx="6" fill="#ffffff"/>
+  <text x="700" y="643" class="edge-lbl" text-anchor="middle">用户回复消息或审批拍板后，作为新事件回写收件箱并唤醒续跑</text>
+</svg>

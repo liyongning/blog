@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" width="1000" height="480">
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; fill: #1f2328; }
+    .title { font-size: 20px; font-weight: 600; }
+    .subtitle { font-size: 13px; fill: #57606a; }
+    .layer-title { font-size: 17px; font-weight: 600; }
+    .core-title { font-size: 18px; font-weight: 600; fill: #5a32a3; }
+    .card-title { font-size: 14px; font-weight: 600; }
+    .body { font-size: 13px; fill: #424a53; }
+    .small { font-size: 12px; fill: #57606a; }
+    .pill-text { font-size: 12.5px; font-weight: 500; fill: #3b2373; }
+    .outer-box { fill: #f3f8ff; stroke: #4a7fd4; stroke-width: 2; }
+    .core-box { fill: #ffffff; stroke: #7c4dcc; stroke-width: 2; }
+    .side-box { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1.5; }
+    .pill { fill: #f3ecff; stroke: #c5b3ee; stroke-width: 1; }
+    .tag { fill: #e1eeff; stroke: #9dbbea; stroke-width: 1; }
+    .arr { stroke: #4a7fd4; stroke-width: 2; fill: none; }
+    .arr-muted { stroke: #6e7781; stroke-width: 1.6; fill: none; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#4a7fd4"/>
+    </marker>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#6e7781"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="480" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <text x="40" y="42" class="title">常驻智能体的两层结构</text>
+  <text x="40" y="66" class="subtitle">内核依然是熟悉的通用 Agent，真正让它从「一问一答」变成「7×24 在线」的，是外面包着的一层工程化架构</text>
+
+  <!-- 左侧：外部输入 -->
+  <rect x="36" y="136" width="166" height="226" rx="12" class="side-box"/>
+  <text x="119" y="166" class="card-title" text-anchor="middle">外部触发源</text>
+  <rect x="54" y="186" width="130" height="36" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="119" y="209" class="body" text-anchor="middle">微信 / IM 消息</text>
+  <rect x="54" y="234" width="130" height="36" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="119" y="257" class="body" text-anchor="middle">手机语音唤醒</text>
+  <rect x="54" y="282" width="130" height="36" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="119" y="305" class="body" text-anchor="middle">定时与外部事件</text>
+  <text x="119" y="346" class="small" text-anchor="middle">随时触发，无需盯着屏幕</text>
+
+  <!-- 箭头：外部 -> 外层 -->
+  <line x1="202" y1="249" x2="254" y2="249" class="arr" marker-end="url(#arrow-blue)"/>
+
+  <!-- 中间：外层工程化外壳 -->
+  <rect x="260" y="96" width="480" height="310" rx="20" class="outer-box"/>
+  <rect x="282" y="114" width="110" height="26" rx="13" class="tag"/>
+  <text x="337" y="131" class="small" text-anchor="middle" style="fill:#2557a7;font-weight:600">外层 · 工程化层</text>
+  <text x="404" y="132" class="layer-title">后台守护进程与工程化封装</text>
+  <text x="284" y="160" class="subtitle">把交互式 CLI 改造成事件驱动的常驻服务：接管唤醒、状态承接与对外通信</text>
+
+  <!-- 内层：通用 Agent 内核 -->
+  <rect x="300" y="184" width="400" height="176" rx="16" class="core-box"/>
+  <rect x="322" y="202" width="96" height="24" rx="12" class="pill"/>
+  <text x="370" y="218" class="small" text-anchor="middle" style="fill:#5a32a3;font-weight:600">内层 · 内核</text>
+  <text x="430" y="220" class="core-title">通用 Agent（推理与执行）</text>
+  <text x="322" y="248" class="body">与 Claude Code / Codex 一致的核心能力</text>
+
+  <!-- 内核里的三个核心标签 -->
+  <rect x="322" y="268" width="108" height="34" rx="8" class="pill"/>
+  <text x="376" y="290" class="pill-text" text-anchor="middle">大模型推理</text>
+
+  <rect x="446" y="268" width="108" height="34" rx="8" class="pill"/>
+  <text x="500" y="290" class="pill-text" text-anchor="middle">工具调用</text>
+
+  <rect x="570" y="268" width="108" height="34" rx="8" class="pill"/>
+  <text x="624" y="290" class="pill-text" text-anchor="middle">执行任务</text>
+
+  <text x="500" y="336" class="small" text-anchor="middle">被唤醒时运行一次任务（Run），完成后退出并保存状态</text>
+
+  <!-- 外层底部注脚 -->
+  <text x="500" y="388" class="small" text-anchor="middle" style="fill:#2557a7">平时保持静默休眠，有事件或到点时才唤醒内核干活</text>
+
+  <!-- 箭头：外层 -> 右侧 -->
+  <line x1="740" y1="249" x2="792" y2="249" class="arr" marker-end="url(#arrow-blue)"/>
+
+  <!-- 右侧：触达用户 -->
+  <rect x="798" y="136" width="166" height="226" rx="12" class="side-box"/>
+  <text x="881" y="166" class="card-title" text-anchor="middle">对外交付结果</text>
+  <rect x="816" y="190" width="130" height="44" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="881" y="210" class="body" text-anchor="middle">主动推送结果</text>
+  <text x="881" y="226" class="small" text-anchor="middle">消息 / 提醒 / 总结</text>
+  <rect x="816" y="248" width="130" height="44" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="881" y="268" class="body" text-anchor="middle">请求人工拍板</text>
+  <text x="881" y="284" class="small" text-anchor="middle">关键决策审批卡片</text>
+  <text x="881" y="334" class="small" text-anchor="middle">无事发生则保持静默</text>
+
+  <!-- 底部反馈虚线：用户回复回到外部触发源 -->
+  <path d="M 881 362 L 881 440 L 119 440 L 119 368" class="arr-muted" marker-end="url(#arrow-gray)"/>
+  <rect x="380" y="427" width="240" height="24" rx="6" fill="#ffffff"/>
+  <text x="500" y="443" class="small" text-anchor="middle">用户回复或审批后，再次作为新事件进入</text>
+</svg>
